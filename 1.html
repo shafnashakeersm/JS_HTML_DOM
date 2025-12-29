@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Manipulation Demo</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    .highlight {
+      background-color: yellow;
+      padding: 5px;
+    }
+
+    .box {
+      border: 2px solid #333;
+      padding: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="mainTitle">DOM Manipulation Example</h1>
+
+  <p class="description">This paragraph will be changed using JavaScript.</p>
+
+  <img id="image" src="https://img.freepik.com/free-vector/male-programmer-working-computer-office-wall-with-hanging-reminder-stickers-developer-creating-new-software-interface-coding-programming-system-administrator-designer-character_575670-1159.jpg?semt=ais_hybrid&w=740&q=80" alt="Sample Image">
+
+  <br><br>
+
+  <button onclick="changeContent()">Change Content</button>
+  <button onclick="changeStyle()">Change Style</button>
+  <button onclick="changeAttribute()">Change Image</button>
+  <button onclick="addElement()">Add Element</button>
+  <button onclick="removeElement()">Remove Element</button>
+
+  <div id="container" class="box">
+    <p>Container for dynamic elements</p>
+  </div>
+
+  <script>
+    // 1️ Selecting elements
+    const title = document.getElementById("mainTitle");
+    const paragraph = document.querySelector(".description");
+    const image = document.getElementById("image");
+    const container = document.getElementById("container");
+
+    // 2️ Changing content
+    function changeContent() {
+      title.textContent = "DOM Manipulation in Action";
+      paragraph.innerHTML = "<strong>Text updated using JavaScript!</strong>";
+    }
+
+    // 3️ Modifying styles
+    function changeStyle() {
+      paragraph.style.color = "blue";
+      paragraph.style.fontSize = "18px";
+      paragraph.classList.toggle("highlight");
+    }
+
+    // 4️ Changing attributes
+    function changeAttribute() {
+      image.setAttribute("src", "https://img.freepik.com/free-vector/web-development-programmer-engineering-coding-website-augmented-reality-interface-screens-developer-project-engineer-programming-software-application-design-cartoon-illustration_107791-3863.jpg?semt=ais_hybrid&w=740&q=80");
+      image.setAttribute("alt", "Updated Image");
+    }
+
+    // 5️ Creating new elements
+    function addElement() {
+      const newPara = document.createElement("p");
+      newPara.textContent = "This is a dynamically added paragraph.";
+      newPara.className = "highlight";
+      container.appendChild(newPara);
+    }
+
+    // 6️ Removing elements
+    function removeElement() {
+      if (container.lastElementChild && container.children.length > 1) {
+        container.removeChild(container.lastElementChild);
+      } else {
+        alert("No more elements to remove!");
+      }
+    }
+  </script>
+
+</body>
+</html>
